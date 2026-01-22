@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="style.css">
+    <title>TEST 1</title>
+</head>
+<body>
+<main>
+    <h1 class="heading">test</h1>
+    <form id="form" class="form" novalidate >
+        <div class="field">
+        <label for="pair">Name/Value Pair</label>
+        <input type="text" name="pair" id="pair" placeholder="Name=Value"
+               required>
+        </div>
+        <span class="error" id="errorMsg"></span>
+        <input type="submit" name="submit" value="Add">
+    </form>
+    <h2>Name/Value Pair List</h2>
+    <div class="output">
+        <div class="listBlock">
+            <p id="empty">Here will be your list</p>
+            <ul id="list" class="list"></ul>
+        </div>
+        <div class="controlBlock">
+            <button id="sortName">Sort by Name</button>
+            <button id="sortValue">Sort by Value</button>
+            <button id="delete">Delete</button>
+        </div>
+    </div>
+</main>
+<script src="index.js"></script>
+</body>
+</html>

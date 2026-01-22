@@ -1,0 +1,235 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+html{
+    font-size: 14px;
+}
+body{
+    font-family: 'Montserrat', sans-serif;
+    background: #83a3dd40;
+    width: 100vw;
+}
+main{
+    width: 90%;
+    margin: 0 auto;
+    background: #fefefe40;
+}
+
+main h2{
+    text-align: center;
+    font-size: 1.25rem;
+    color: #00000090;
+    margin-bottom: 1.25rem;
+}
+ul{
+    list-style: none;
+}
+.heading{
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+.form{
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: 4rem;
+    padding: 0 1rem;
+}
+.field{
+    flex: 3;
+}
+.form label{
+    color: #00000090;
+    font-size: 1.12rem;
+}
+.form input[type=text]{
+    display: block;
+    width: 100%;
+    height: 3.2rem;
+    margin-top: 1rem;
+    outline: none;
+    border: 2px solid #ccc;
+    padding: 10px;
+    background: rgba(165, 187, 228, 0.13);
+    border-radius: 10px;
+    transition: border-color 0.3s;
+    font-size: 1.25rem;
+}
+.form input[type=text].valid {
+    border-color: #2a9d8f;
+}
+.form input[type=text].invalid {
+    border-color: #e63946;
+}
+.form input[type=submit]{
+    flex: 1;
+    height: 3.2rem;
+    outline: none;
+    border: 2px solid #ccc;
+    padding: 8px;
+    border-radius: 10px;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.form input[type=submit]:hover{
+    background: #b0f140;
+}
+
+.error{
+    position: absolute;
+    top: -1.3rem;
+    left: 4rem;
+    font-size: 0.9rem;
+    color: #e63946;
+    margin-left: 8px;
+}
+.output{
+    width: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2rem;
+    padding: 0 1rem;
+}
+
+#empty{
+    display: none;
+}
+
+#empty.visible{
+    display: block;
+    text-align: center;
+    transform: translateY(100%);
+}
+
+.listBlock{
+    flex: 3;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 8px;
+    background: #c8f47c40;
+    max-height: 60vh;
+    min-height: 4rem;
+    overflow-y: auto;
+}
+.list {
+    list-style: none;
+    padding: 0;
+}
+
+.list li {
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+}
+
+.list input[type="checkbox"] {
+    display: none;
+}
+
+.list label {
+    position: relative;
+    padding-left: 32px;
+    cursor: pointer;
+    font-size: 1.25rem;
+    user-select: none;
+}
+
+.list label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    background: white;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.list label:hover::before {
+    border-color: #2a9d8f;
+}
+
+.list label::after {
+    content: "✔";
+    position: absolute;
+    left: 3px;
+    top: 50%;
+    transform: translateY(-50%) scale(0);
+    font-size: 1rem;
+    color: #2a9d8f;
+    transition: transform 0.3s ease;
+}
+
+.list input[type="checkbox"]:checked + label::before {
+    border-color: #2a9d8f;
+    background: #e0f7f4;
+}
+
+.list input[type="checkbox"]:checked + label::after {
+    transform: translateY(-50%) scale(0.8);
+}
+
+
+.controlBlock{
+    flex: 1;
+    display: flex;
+}
+.controlBlock button{
+    display: block;
+    width: 11.6rem;
+    outline: none;
+    border: 2px solid #ccc;
+    padding: 8px;
+    background: rgba(165, 187, 228, 0.13);
+    border-radius: 10px;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.controlBlock button:hover{
+    background: #7aa1e6;
+}
+
+.controlBlock button:last-child:hover{
+    background: #f17878;
+}
+
+.controlBlock button:not(:last-child){
+    margin-right: 1.25rem;
+}
+
+@media screen and (min-width: 481px) and (max-width: 768px) {
+    html{
+        font-size: 16px;
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1280px) {
+    html{
+        font-size: 18px;
+    }
+}
+
+@media screen and (min-width: 1281px){
+    html{
+        font-size: 20px;
+    }
+    .output{
+        flex-direction: row;
+    }
+    .controlBlock{
+        flex: 1;
+        flex-direction: column;
+    }
+    .controlBlock button:not(:last-child){
+        margin-bottom: 1.25rem;
+    }
+}
