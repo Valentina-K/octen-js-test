@@ -1,0 +1,41 @@
+.list{
+    width: 80vw;
+    margin: 40px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.user{
+    width: calc(100% /2 - 20px);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #7aa1e6;
+    transform: skewX(0);
+    transition: transform .6s;
+}
+
+.user:hover{
+    background-color: #b5c8ea60;
+    transform: skewX(-6deg);
+    transition: transform .6s;
+}
+
+.user p{
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.user p span:first-child{
+    margin-right: 16px;
+}
+.user p span:last-child{
+    font-weight: bold;
+}
+
+.user a{
+    text-decoration: none;
+    color: #03284e;
+    font-size: 18px;
+    text-transform: uppercase;
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../normalize.css">
+    <title>User details</title>
+</head>
+<body>
+<main>
+    <a href="../index.html" class="link backlink">
+        <img class="back" src="../images/go-back.png" alt="back">
+        <img src="../images/users.png" alt="users">
+    </a>
+    <div class="userInfo">
+        <div class="avatar">
+            <img src="../images/user.png" alt="avatar">
+            <p id="userName"></p>
+        </div>
+        <div class="userInfo__group">
+        <div class="info">
+            <p class="userId-name">
+                <span id="id"></span>
+                <span id="name"></span>
+            </p>
+            <div class="info__item">
+                <img class="icon" src="../images/email.png" alt="email">
+                <a id="email"></a>
+            </div>
+            <div class="info__item">
+                <img class="icon" src="../images/phone.png" alt="phone">
+                <a id="phone"></a>
+            </div>
+            <div class="info__item">
+                <img class="icon" src="../images/site.png" alt="address">
+                <a id="site" href=""></a>
+            </div>
+        </div>
+        <div class="company">
+            <h4>Company:</h4>
+            <p id="companyName"></p>
+            <p id="catchPhrase"></p>
+            <p id="bs"></p>
+        </div>
+        </div>
+        <div class="address">
+            <div class="textInfo">
+                <h4>Address:</h4>
+                <p id="street"></p>
+                <p id="suite"></p>
+                <p id="city"></p>
+                <p id="zipCode"></p>
+            </div>
+            <div id="map"></div>
+        </div>
+    </div>
+    <button id="posts" class="all-posts">post of current user</button>
+    <div id="postsList" class="posts"></div>
+</main>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="index.js"></script>
+</body>
+</html>
