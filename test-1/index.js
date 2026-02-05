@@ -56,7 +56,14 @@ sortNameButton.addEventListener("click", e => {
 
 sortValueButton.addEventListener("click", e => {
     e.preventDefault();
-    dictionary.sort((a, b) => a.value.localeCompare(b.value));
+    dictionary.sort((a, b) => {
+        let aValue = /^\d+$/.test(a.value)
+        let bValue = /^\d+$/.test(b.value)
+        if (aValue && bValue) return parseInt(a.value) - parseInt(b.value)
+        if (aValue && !bValue) return -1;
+        if (!aValue && bValue) return 1;
+        return a.value.localeCompare(b.value)
+    });
     makeList();
 })
 

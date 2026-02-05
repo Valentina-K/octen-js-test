@@ -20,20 +20,19 @@ let lat;
 let lng;
 let map;
 
-postsButton.addEventListener("click", function() {
-    fetch(`https://jsonplaceholder.typicode.com/users/${id}/posts`).
-    then(res => res.json()).
-        then(posts => {
-            posts.forEach(post => {
-                let postDiv = document.createElement("div");
-                let titleEl = document.createElement("h4");
-                titleEl.textContent = post.title;
-                let link = document.createElement("a");
-                link.textContent = "Detail";
-                link.href = `../posts/post-details.html?postId=${post.id}&userId=${id}`;
-                postDiv.append(titleEl, link);
-                postsList.appendChild(postDiv);
-            })
+postsButton.addEventListener("click", function () {
+    if (postsList.childNodes.length > 0) return
+    fetch(`https://jsonplaceholder.typicode.com/users/${id}/posts`).then(res => res.json()).then(posts => {
+        posts.forEach(post => {
+            let postDiv = document.createElement("div");
+            let titleEl = document.createElement("h4");
+            titleEl.textContent = post.title;
+            let link = document.createElement("a");
+            link.textContent = "Detail";
+            link.href = `../posts/post-details.html?postId=${post.id}&userId=${id}`;
+            postDiv.append(titleEl, link);
+            postsList.appendChild(postDiv);
+        })
     })
 })
 
@@ -46,9 +45,7 @@ function createLink(type, value, link) {
 }
 
 function getUserById(id) {
-    fetch(`https://jsonplaceholder.typicode.com/users/${id}`).
-    then(res => res.json()).
-    then((user) => {
+    fetch(`https://jsonplaceholder.typicode.com/users/${id}`).then(res => res.json()).then((user) => {
         userName.innerText = user.username;
         idSpan.innerText = user.id;
         nameSpan.innerText = user.name;

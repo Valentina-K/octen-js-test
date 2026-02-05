@@ -20,7 +20,6 @@ function getUsers() {
             divElement.append(pElement, linkElement);
             usersBlock.appendChild(divElement);
         })
-        console.log(users);
     });
 }
 
